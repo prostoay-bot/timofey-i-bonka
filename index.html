@@ -17207,7 +17207,6 @@ const cubes = [0, 1, 2, 3, 4];
 function FeedScene({ audio, onWin }) {
     const [eaten, setEaten] = (0, react_1.useState)([]);
     const received = (0, react_1.useRef)(new Set());
-    const [selected, setSelected] = (0, react_1.useState)(null);
     const [missed, setMissed] = (0, react_1.useState)(false);
     const [drag, setDrag] = (0, react_1.useState)(null);
     const liveDrag = (0, react_1.useRef)(null);
@@ -17221,7 +17220,6 @@ function FeedScene({ audio, onWin }) {
             return;
         received.current.add(id);
         setEaten([...received.current]);
-        setSelected(null);
         setMissed(false);
         setHappy(true);
         if (received.current.size === 1 || received.current.size === cubes.length)
@@ -17237,18 +17235,6 @@ function FeedScene({ audio, onWin }) {
         const b = e.currentTarget.getBoundingClientRect();
         if (e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom)
             action();
-    }
-    function feedSelected() {
-        if (selected !== null) eat(selected);
-    }
-    function select(id) {
-        if (received.current.has(id))
-            return;
-        setMissed(false);
-        if (selected !== id) {
-            setSelected(id);
-            audio.current?.sfx('choose');
-        }
     }
     function start(id, e) {
         if (e.button !== 0 || !e.isPrimary || liveDrag.current)
@@ -17281,18 +17267,17 @@ function FeedScene({ audio, onWin }) {
         cancel(e);
         const moved = d.moved || Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 9;
         if (!moved) {
-            select(d.id);
+            eat(d.id);
             return;
         }
         const b = goat.current?.getBoundingClientRect();
         if (b && e.clientX >= b.left - 14 && e.clientX <= b.right + 14 && e.clientY >= b.top - 9 && e.clientY <= b.bottom + 9)
             eat(d.id);
         else {
-            setSelected(null);
             setMissed(true);
         }
     }
-    return (0, jsx_runtime_1.jsxs)("div", { className: "scene feed-new", children: [(0, jsx_runtime_1.jsx)(Background_1.default, {}), (0, jsx_runtime_1.jsxs)("main", { className: "feed-panel", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("p", { className: "story-kicker", children: ["\u0421\u0410\u0425\u0410\u0420\u041D\u0410\u042F \u041F\u041E\u041B\u042F\u041D\u0410 ", (0, jsx_runtime_1.jsxs)("span", { children: [eaten.length, " / 5"] })] }), (0, jsx_runtime_1.jsx)("h1", { children: "\u041F\u043E\u043A\u043E\u0440\u043C\u0438 \u0411\u043E\u043D\u044C\u043A\u0443" }), (0, jsx_runtime_1.jsx)("p", { children: "\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438 \u0441\u0430\u0445\u0430\u0440 \u043A\u00A0\u0411\u043E\u043D\u044C\u043A\u0435. \u0418\u043B\u0438 \u043D\u0430\u0436\u043C\u0438 \u043D\u0430\u00A0\u043A\u0443\u0441\u043E\u0447\u0435\u043A, \u0430\u00A0\u043F\u043E\u0442\u043E\u043C \u043D\u0430\u00A0\u0411\u043E\u043D\u044C\u043A\u0443." })] }), (0, jsx_runtime_1.jsxs)("div", { className: "feed-arena", children: [(0, jsx_runtime_1.jsx)("button", { ref: goat, type: "button", disabled: done, className: 'feed-goat' + (happy ? ' joyful' : ''), onClick: e => { if (e.nativeEvent.pointerType !== 'touch') feedSelected(); }, onPointerUp: e => touchPress(e, feedSelected), "aria-label": "\u0423\u0433\u043E\u0441\u0442\u0438\u0442\u044C \u0411\u043E\u043D\u044C\u043A\u0443", children: (0, jsx_runtime_1.jsx)("img", { src: window.__BONKA_ASSETS["/characters/bonka.png"], alt: "" }) }), (0, jsx_runtime_1.jsx)("div", { className: "feed-plate", children: cubes.map((id) => (0, jsx_runtime_1.jsx)("button", { type: "button", className: "feed-cube", disabled: eaten.includes(id), "aria-pressed": selected === id, "aria-label": 'Кусочек сахара ' + (id + 1), onClick: e => { if (e.detail === 0) select(id); }, onPointerDown: e => start(id, e), onPointerMove: move, onPointerUp: end, onPointerCancel: cancel, onLostPointerCapture: cancel }, id)) })] }), drag && (0, jsx_runtime_1.jsx)("span", { className: "feed-cube flying", "aria-hidden": "true", style: { left: drag.x, top: drag.y } }), (0, jsx_runtime_1.jsxs)("footer", { className: "feed-footer", children: [(0, jsx_runtime_1.jsx)("p", { className: "feed-reply", "aria-live": "polite", children: done ? 'Ме-е-е! Спасибо, Тимофей, я наелась!' : selected !== null ? 'Теперь нажми на Боньку.' : missed ? 'Поднеси сахар чуть ближе к Боньке.' : happy ? 'Хрум-хрум! Ещё кусочек?' : 'Бонька ждёт угощение.' }), done && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "story-action", onClick: e => { if (e.nativeEvent.pointerType !== 'touch') onWin?.(); }, onPointerUp: e => touchPress(e, () => onWin?.()), children: "\u0414\u0430\u043B\u044C\u0448\u0435" })] })] })] });
+    return (0, jsx_runtime_1.jsxs)("div", { className: "scene feed-new", children: [(0, jsx_runtime_1.jsx)(Background_1.default, {}), (0, jsx_runtime_1.jsxs)("main", { className: "feed-panel", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("p", { className: "story-kicker", children: ["\u0421\u0410\u0425\u0410\u0420\u041D\u0410\u042F \u041F\u041E\u041B\u042F\u041D\u0410 ", (0, jsx_runtime_1.jsxs)("span", { children: [eaten.length, " / 5"] })] }), (0, jsx_runtime_1.jsx)("h1", { children: "\u041F\u043E\u043A\u043E\u0440\u043C\u0438 \u0411\u043E\u043D\u044C\u043A\u0443" }), (0, jsx_runtime_1.jsx)("p", { children: "Нажми на кусочек сахара, и Бонька его съест. Или перетащи сахар прямо к Боньке." })] }), (0, jsx_runtime_1.jsxs)("div", { className: "feed-arena", children: [(0, jsx_runtime_1.jsx)("div", { ref: goat, className: 'feed-goat' + (happy ? ' joyful' : ''), children: (0, jsx_runtime_1.jsx)("img", { src: window.__BONKA_ASSETS["/characters/bonka.png"], alt: "Бонька" }) }), (0, jsx_runtime_1.jsx)("div", { className: "feed-plate", children: cubes.map((id) => (0, jsx_runtime_1.jsx)("button", { type: "button", className: "feed-cube", disabled: eaten.includes(id), "aria-label": 'Угостить кусочком сахара ' + (id + 1), onClick: e => { if (e.detail === 0) eat(id); }, onPointerDown: e => start(id, e), onPointerMove: move, onPointerUp: end, onPointerCancel: cancel, onLostPointerCapture: cancel }, id)) })] }), drag && (0, jsx_runtime_1.jsx)("span", { className: "feed-cube flying", "aria-hidden": "true", style: { left: drag.x, top: drag.y } }), (0, jsx_runtime_1.jsxs)("footer", { className: "feed-footer", children: [(0, jsx_runtime_1.jsx)("p", { className: "feed-reply", "aria-live": "polite", children: done ? 'Ме-е-е! Спасибо, Тимофей, я наелась!' : missed ? 'Можно просто нажать на кусочек сахара.' : happy ? 'Хрум-хрум! Ещё кусочек?' : 'Бонька ждёт угощение.' }), done && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "story-action", onClick: e => { if (e.nativeEvent.pointerType !== 'touch') onWin?.(); }, onPointerUp: e => touchPress(e, () => onWin?.()), children: "\u0414\u0430\u043B\u044C\u0448\u0435" })] })] })] });
 }
 
 
