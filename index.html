@@ -329,8 +329,8 @@ button:focus-visible {outline:3px solid #f7d597;outline-offset:4px}
 .story-opening {display:grid;align-items:center;justify-items:start;grid-template-columns:1fr 1fr;padding:clamp(20px,6vw,100px);isolation:isolate}
 .opening-copy {position:relative;z-index:9;max-width:600px}
 .opening-copy h1 {font-size:clamp(48px,7.2vw,104px);line-height:.98;letter-spacing:-.075em;text-wrap:balance;margin:14px 0 24px;color:var(--milk);font-weight:700}
-.opening-speech {width:min(100%,430px);padding:13px 16px;background:#162a33e8;border:1px solid #f2eed050;border-radius:14px;margin-bottom:22px}
-.opening-speech strong {font-size:13px;color:var(--gold)}
+.opening-speech {width:min(100%,430px);padding:13px 16px;background:#fff4dd;color:#1c3030;border:1px solid #d6b98c;border-radius:14px;margin-bottom:22px}
+.opening-speech strong {font-size:13px;color:#703e31}
 .opening-speech p {margin-top:4px;font-size:clamp(16px,2.1vw,19px);line-height:1.42;text-wrap:pretty}
 .opening-characters {position:absolute;inset:0 4% 4% 48%;display:flex;align-items:end;justify-content:center;gap:2%;z-index:6;pointer-events:none}
 .opening-characters img {max-width:49%;width:auto;height:auto;max-height:83vh;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 18px #101c25a6)}
@@ -451,6 +451,7 @@ html,body{font-family:GameManrope,system-ui,-apple-system,sans-serif;line-height
 .story-kicker{letter-spacing:.13em}
 .opening-speech strong,.letter-sign{font-family:GameInk,Georgia,serif;font-weight:700}
 .opening-speech strong{font-size:24px;line-height:1}
+.opening-copy .story-action{background:#91282d;color:#fff4dd}
 .feed-new{display:block;overflow:auto;overscroll-behavior:contain}
 .feed-new>.photo-backdrop{position:fixed}
 .feed-panel{position:relative;z-index:7;width:min(600px,calc(100% - 28px));margin:max(54px,6dvh) auto 52px;padding:15px 17px 17px;border:1px solid #f2eed04c;background:#152a32ef;border-radius:20px}
@@ -17010,7 +17011,7 @@ exports["default"] = IntroScene;
 const jsx_runtime_1 = __webpack_require__(848);
 const Background_1 = __webpack_require__(390);
 function IntroScene({ onGo }) {
-    return (0, jsx_runtime_1.jsxs)("div", { className: "scene story-opening", children: [(0, jsx_runtime_1.jsx)(Background_1.default, {}), (0, jsx_runtime_1.jsxs)("main", { className: "opening-copy", children: [(0, jsx_runtime_1.jsx)("p", { className: "story-kicker", children: "\u0417\u0418\u041C\u041D\u042F\u042F \u0418\u0421\u0422\u041E\u0420\u0418\u042F" }), (0, jsx_runtime_1.jsx)("h1", { children: "\u0422\u0438\u043C\u043E\u0444\u0435\u0439 \u0438 \u0411\u043E\u043D\u044C\u043A\u0430" }), (0, jsx_runtime_1.jsxs)("div", { className: "opening-speech", children: [(0, jsx_runtime_1.jsx)("strong", { children: "\u0411\u043E\u043D\u044C\u043A\u0430" }), (0, jsx_runtime_1.jsx)("p", { children: "\u0422\u0438\u043C\u043E\u0444\u0435\u0439, \u044D\u0442\u043E \u044F! \u041F\u043E\u0439\u0434\u0451\u043C \u0441\u043E \u043C\u043D\u043E\u0439? \u042F \u043A\u043E\u0435-\u0447\u0442\u043E \u0441\u043F\u0440\u044F\u0442\u0430\u043B\u0430 \u0434\u043B\u044F \u0442\u0435\u0431\u044F \u0432 \u0437\u0438\u043C\u043D\u0435\u043C \u043B\u0435\u0441\u0443." })] }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "story-action", onClick: onGo, children: "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u0440\u0438\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435" })] }), (0, jsx_runtime_1.jsxs)("div", { className: "opening-characters", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("img", { src: window.__BONKA_ASSETS["/characters/timofey.png"], alt: "" }), (0, jsx_runtime_1.jsx)("img", { src: window.__BONKA_ASSETS["/characters/bonka.png"], alt: "" })] })] });
+    return (0, jsx_runtime_1.jsxs)("div", { className: "scene story-opening", children: [(0, jsx_runtime_1.jsx)(Background_1.default, {}), (0, jsx_runtime_1.jsxs)("main", { className: "opening-copy", children: [(0, jsx_runtime_1.jsx)("p", { className: "story-kicker", children: "\u0417\u0418\u041C\u041D\u042F\u042F \u0418\u0421\u0422\u041E\u0420\u0418\u042F" }), (0, jsx_runtime_1.jsx)("h1", { children: "\u0422\u0438\u043C\u043E\u0444\u0435\u0439 \u0438 \u0411\u043E\u043D\u044C\u043A\u0430" }), (0, jsx_runtime_1.jsxs)("div", { className: "opening-speech", children: [(0, jsx_runtime_1.jsx)("strong", { children: "\u0411\u043E\u043D\u044C\u043A\u0430" }), (0, jsx_runtime_1.jsx)("p", { children: "Тимофей, сегодня утром меня разбудил сам Дед Мороз! Он получил твоё письмо и поручил мне одно очень важное дело. Но без тебя я точно не справлюсь! Поможешь мне?" })] }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "story-action", onClick: onGo, children: "Конечно, Бонька!" })] }), (0, jsx_runtime_1.jsxs)("div", { className: "opening-characters", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("img", { src: window.__BONKA_ASSETS["/characters/timofey.png"], alt: "" }), (0, jsx_runtime_1.jsx)("img", { src: window.__BONKA_ASSETS["/characters/bonka.png"], alt: "" })] })] });
 }
 
 
@@ -17903,7 +17904,7 @@ function BonkaWinterPost({ audio }) {
             setOpenedOnce(true);
             dialog.showModal();
         },
-        children: [(0, jsx_runtime_1.jsx)("svg", {viewBox:"0 0 26 20", fill:"none", "aria-hidden":true, children:(0, jsx_runtime_1.jsx)("path",{d:"M2 2h22v16H2zM2 3l11 8L24 3", stroke:"currentColor", strokeWidth:1.5, strokeLinejoin:"round"})}), "Бонька нашла твоё письмо"]
+        children: [(0, jsx_runtime_1.jsx)("svg", {viewBox:"0 0 26 20", fill:"none", "aria-hidden":true, children:(0, jsx_runtime_1.jsx)("path",{d:"M2 2h22v16H2zM2 3l11 8L24 3", stroke:"currentColor", strokeWidth:1.5, strokeLinejoin:"round"})}), "Твоё письмо и ответ Деда Мороза"]
     });
     const modal = (0, jsx_runtime_1.jsxs)("dialog", {
         ref: dialogRef, className:"bonka-post-dialog", "aria-labelledby":"bonka-post-heading",
